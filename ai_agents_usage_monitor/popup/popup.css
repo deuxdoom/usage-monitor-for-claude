@@ -280,9 +280,11 @@ body.bar-mode #clockWidget {
 /* Period labels and the current reading keep both rows interpretable even
    when warning colors replace the normal session/weekly colors. */
 .bar-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    --bar-row-height: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto repeat(2, var(--bar-row-height));
+    align-content: center;
     gap: 4px;
     flex: 1;
     min-width: 0;
@@ -359,7 +361,7 @@ body.bar-mode #clockWidget {
     flex: none;
     width: 31px;
     font-size: 11px;
-    line-height: 14px;
+    line-height: var(--bar-row-height);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     text-align: right;
@@ -385,6 +387,14 @@ body.bar-mode #clockWidget {
 /* Nothing to show for this agent yet: the row keeps its place so the window
    does not change size when the first read lands. */
 .bar-row.empty .bar-row-pct { color: var(--muted); }
+
+/* Center a lone longer quota in the space used by both quota rows. */
+.bar-row.empty:has(+ .bar-row.weekly:not(.empty)) { display: none; }
+
+.bar-row.empty + .bar-row.weekly:not(.empty) {
+    grid-row: 2 / span 2;
+    align-self: center;
+}
 
 section, footer {
     display: none;

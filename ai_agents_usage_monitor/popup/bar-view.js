@@ -16,6 +16,7 @@ let clockTimeFormat = null;
 // half it was meant to leave.
 const CLOCK_TICK_MS = 500;
 const CLOCK_TICK_SLACK_MS = 15;
+const SECONDS_PER_DAY = 24 * 60 * 60;
 
 /**
  * Prepare the bar view's clock formatters and start it if the bar is up.
@@ -75,11 +76,8 @@ function stopClock() {
 /**
  * Render the bar view: the clock, then one card per agent.
  *
- * Which bar counts as the session and which as the weekly quota is decided by
- * duration, not by field name - the shortest window an agent reports is its
- * session, and the shortest of the rest is the quota above it. That keeps a
- * list of quota names out of the page, so a new quota type appears here
- * without the page being taught anything about it.
+ * Rows follow window duration. A lone window of a day or longer uses the
+ * weekly style, centered across both quota rows by the stylesheet.
  */
 function renderBarView() {
     renderClock();
@@ -119,6 +117,7 @@ function barWindows(entries) {
     const sorted = [...timed].sort((a, b) => a.period_seconds - b.period_seconds);
     const session = sorted[0];
     const weekly = sorted.find((entry) => entry.period_seconds > session.period_seconds) || null;
+    if (!weekly && session.period_seconds >= SECONDS_PER_DAY) return [null, session];
 
     return [session, weekly];
 }
@@ -191,7 +190,7 @@ function updateBarRow(row, entry, showsRemaining) {
 /** Compact, exact durations; provider field names never determine the label. */
 function barPeriodLabel(seconds) {
     if (!Number.isFinite(seconds) || seconds <= 0) return '';
-    for (const [unit, suffix] of [[86400, 'd'], [3600, 'h'], [60, 'm'], [1, 's']]) {
+    for (const [unit, suffix] of [[SECONDS_PER_DAY, 'd'], [3600, 'h'], [60, 'm'], [1, 's']]) {
         if (seconds % unit === 0) return `${seconds / unit}${suffix}`;
     }
     return `${seconds}s`;

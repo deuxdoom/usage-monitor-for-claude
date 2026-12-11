@@ -44,7 +44,7 @@ the blurred email - the same thing the Claude row does for an account without a 
 |---|---|
 | `type` | Must be `chatgpt`; anything else is reported as "ChatGPT sign-in required" |
 | `email` | The account row, blurred until clicked |
-| `planType` | The plan row, rendered as the product name ("ChatGPT Plus", not "Plus") |
+| `planType` | The plan row shows the ChatGPT product name and tier. `prolite`, `pro`, and `promax` appear as ChatGPT Pro 100, Pro 200, and Pro 500, respectively. |
 
 ### Fields read from `account/rateLimits/read`
 
@@ -57,9 +57,9 @@ send the newer shape. Each entry contributes one usage bar:
 | `windowDurationMins` | Window length, which decides the label and the time marker | Not an integer in 1..525600 |
 | `resetsAt` | Reset countdown | Present but not a finite epoch inside a sane range |
 
-Nothing assumes which window is "primary" or "secondary". Bars are sorted by length, so the
-shortest reads on top and the longest below - the same order the Claude default gives. A window
-with no `resetsAt` is still shown; its countdown is simply blank rather than invented.
+The detail view sorts windows by duration. The bar view shows the shortest window and the next
+distinct duration. A weekly-only window is centered across the two quota rows. A window without
+`resetsAt` appears with a blank countdown.
 In the popup, a window whose `usedPercent` is zero also keeps its empty gauge but shows no
 countdown, elapsed-time text, dividers or time marker, even if `resetsAt` is present. Once the
 reported usage is positive, those indicators use the server timestamp again. This display rule

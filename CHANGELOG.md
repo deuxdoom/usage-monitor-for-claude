@@ -8,6 +8,16 @@
 이 변경 이력은 이 프로젝트가 독립적으로 빌드되기 시작한 시점인 1.30.0 버전 이후를 다룹니다.
 
 
+## [3.9.1] - 2026-12-12
+
+### Fixed
+
+- Codex 계정에 `ChatGPT Prolite`로 표시되던 플랜을 `ChatGPT Pro 100`으로 고치고, 나머지 Pro 등급도 공식 명칭인 `ChatGPT Pro 200`과 `ChatGPT Pro 500`으로 표시합니다.
+- 바 모드에서 Claude나 Codex가 7일 한도만 제공할 때 7일 한도 아래에 빈 막대가 나오던 문제를 고쳐, 빈 막대를 숨기고 7일 한도를 두 행이 차지하던 영역의 가운데에 표시합니다.
+
+[Show all code changes](https://github.com/deuxdoom/usage-monitor-for-claude/compare/v3.9.0...v3.9.1)
+
+
 ## [3.9.0] - 2026-11-05
 
 ### Fixed

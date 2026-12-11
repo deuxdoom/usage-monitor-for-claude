@@ -26,6 +26,7 @@ _TIMEOUT = 20
 # honor excludeResetCreditDetails, then retry in a fresh app-server.
 _REQUEST_TIMEOUT = 10
 _ATTEMPTS = 2
+_PRO_PLAN_LABELS = {'prolite': 'Pro 100', 'pro': 'Pro 200', 'promax': 'Pro 500'}
 
 
 class CodexAccount:
@@ -185,11 +186,8 @@ def _fetch(binary: Path) -> tuple[dict[str, str], list[dict[str, Any]], dict[str
 def _plan_label(plan_type: Any) -> str:
     """Name the ChatGPT plan a Codex account is on.
 
-    The app-server reports the bare tier - ``free``, ``go``, ``plus``, ``pro``,
-    ``business``, ``enterprise`` - which reads as a fragment next to the Claude
-    view's plan, so the product name goes in front of it.  One rule covers every
-    tier instead of a lookup table, so a tier OpenAI adds later is labeled right
-    without a code change.
+    Use the public names for the Pro tiers. Other tiers are shown with the
+    product name and the formatted tier from the app-server.
 
     Parameters
     ----------
@@ -206,7 +204,7 @@ def _plan_label(plan_type: Any) -> str:
     if not tier:
         return ''
 
-    return f'ChatGPT {tier.title()}'
+    return f'ChatGPT {_PRO_PLAN_LABELS.get(tier.lower(), tier.title())}'
 
 
 def _read_responses(stream: Any, responses: queue.Queue) -> None:
